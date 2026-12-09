@@ -11,6 +11,9 @@ on:
 
 jobs:
   publish-npm:
+    # Prod runs only on the prod branch itself and never for the agent account
+    # (push, PR, dispatch on another ref or re-run). Agents release via staging/next.
+    if: github.ref == 'refs/heads/master' && github.actor != 'BluepicAgent' && github.triggering_actor != 'BluepicAgent'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v2
